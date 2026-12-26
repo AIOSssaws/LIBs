@@ -117,5 +117,13 @@
 <script src="js/libdata.js"></script>
 <script src="js/libparse.js"></script>
 <script src="js/nexus.js"></script>
+<script>
+  /* Offline shell for the installed (home-screen/PWA) copy. Only in
+     secure http(s) contexts -- file:// and the Android WebView skip. */
+  if ("serviceWorker" in navigator && window.isSecureContext &&
+      /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+</script>
 </body>
 </html>

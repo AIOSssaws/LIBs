@@ -134,6 +134,39 @@ itself.
 > state. The `.LIB` files are databases, not documents: edit them
 > only with `tools/libtool.py` / the Files app.
 
+## Installing Nexus OS on your Conrain (with NexusCord)
+
+Pick your Conrain type — the install is different:
+
+### Android Conrain — M301 / M301pro: three ways, easiest first
+
+1. **Copy & open (no build).** Plug the Conrain into the PC, then run
+   `install-to-conrain.bat E:` (Windows; `E:` = Conrain drive) or
+   `./install-to-conrain.sh /Volumes/Conrain` (macOS/Linux). It copies
+   `nexus-os\` + `salvage\` into `NexusOS\` on the device (your `.LIB`
+   libraries are listed, never touched). On the Conrain, open
+   `NexusOS\nexus-os\index.html` in Chrome — Nexus OS boots, and
+   **💬 NexusCord** is the app right after Music.
+2. **Home-screen app.** In Chrome open the Nexus OS page (hosted, or
+   the copied `index.html`) → **⋮ → Add to Home screen**. The PWA
+   manifest + icons make it launch full-screen as *Nexus OS*; for
+   chat add NexusCord too: open
+   <https://nexus-production-0f25f4ec.up.railway.app/friends> →
+   **⋮ → Add to Home screen** → name it *NexusCord*.
+3. **Real installed app (APK).** Build `port/android/` in Android
+   Studio (steps in `port/android/README.md`), install the APK, and
+   launch **Nexus OS** like any app — NexusCord loads live inside it,
+   mic/camera permission prompts included for voice.
+
+### RTOS Conrain — M4S-class MP3 player: honest limit
+
+The stock firmware on these players can't run an HTML shell *yet*
+(the on-device port is the roadmap in `docs/HARDWARE.md`), so you
+**don't install Nexus OS itself** — you copy **media + the six `.LIB`
+libraries** to the card root/folders (see *Downloading* above). The
+stock player reads the same databases Nexus OS is built on, and
+NexusCord runs in your phone/PC browser.
+
 ## Tools quick start
 
 **One command for everything** (verify → rebuild → test → serve):
