@@ -6,11 +6,14 @@ with nothing but the six stock files from the device
 (`MUSIC.LIB`, `VIDEO.LIB`, `PICTURE.LIB`, `EBOOK.LIB`, `AUDIBLE.LIB`,
 `M3U.LIB`); everything here was reverse-engineered from them.
 
-> **Live preview:** serve the repo root and open `nexus-os/`
-> (`python3 -m http.server 8000` → http://localhost:8000/nexus-os/).
-> Boot → tap the lock screen → desktop. Switch the frame (top-right)
+> **One command does everything:** run `make` (or `python3 nexus.py`)
+> in the repo root — it verifies the six `.LIB` files, rebuilds the
+> salvage artifacts + web data, runs all tests (Python, C port, JS
+> syntax), then starts the server. Open http://localhost:8000/nexus-os/,
+> boot → tap the lock screen → desktop. Switch the frame (top-right)
 > between Conrain MP3 (full), Conrain M301 (640×1136) and the
-> Conrain M4S MP3 player (240×320).
+> Conrain M4S MP3 player (240×320). `make check` runs everything
+> except the server (handy for CI).
 
 ## What's inside
 
@@ -132,6 +135,15 @@ itself.
 > only with `tools/libtool.py` / the Files app.
 
 ## Tools quick start
+
+**One command for everything** (verify → rebuild → test → serve):
+
+```sh
+make                      # or: python3 nexus.py
+make check                # same checks, no server (or: python3 nexus.py --check)
+```
+
+Or run the steps individually:
 
 ```sh
 python3 tools/libtool.py inspect MUSIC.LIB PICTURE.LIB M3U.LIB
