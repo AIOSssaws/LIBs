@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus OS for Conrain MP3</title>
+<meta name="description" content="Nexus OS for Conrain MP3 — a media-player operating system for Conrain MP3 players, built around the stock .LIB library databases (MUSIC, VIDEO, PICTURE, EBOOK, AUDIBLE, M3U) with live NexusCord chat.">
+<link rel="stylesheet" href="css/nexus.css">
+<link rel="stylesheet" href="css/nexuscord.css">
+</head>
+<body data-frame="desktop">
+<div id="stage">
+  <div class="stage-head">
+    <div class="brand">
+      <span class="logo">N</span>
+      <span>Nexus OS <small>for Conrain MP3</small></span>
+    </div>
+    <div class="frame-switch" role="group" aria-label="Conrain device frame">
+      <button data-frame-btn="desktop" class="on">Conrain MP3</button>
+      <button data-frame-btn="phone">Conrain M301</button>
+      <button data-frame-btn="player">Conrain M4S MP3 player</button>
+    </div>
+  </div>
+
+  <div id="deviceWrap">
+    <div class="device" id="device">
+      <div id="screen">
+
+        <!-- Boot -->
+        <div id="boot" class="overlay-screen">
+          <div class="blogo">N</div>
+          <h1>NEXUS OS</h1>
+          <div class="sub">FOR CONRAIN MP3 PLAYER</div>
+          <div class="bootbar"><i id="bootBarFill"></i></div>
+          <div class="small muted" id="bootPct">0%</div>
+          <div class="small muted">Loading libraries: MUSIC · VIDEO · PICTURE · EBOOK · AUDIBLE · M3U</div>
+        </div>
+
+        <!-- Lock -->
+        <div id="lock" class="overlay-screen hidden">
+          <div>
+            <div class="ltime" id="lockTime">--:--</div>
+            <div class="ldate" id="lockDate">&nbsp;</div>
+          </div>
+          <div class="lhint">Tap anywhere to open Nexus OS</div>
+        </div>
+
+        <!-- Desktop -->
+        <div id="desktop" class="hidden">
+          <div id="statusbar">
+            <span>◆ Nexus OS · Conrain MP3</span>
+            <span class="sp">
+              <span title="Wi-Fi">📶</span>
+              <span class="bat" title="Battery 87%"><span class="cell"><i style="width:82%"></i></span>87%</span>
+              <span id="statusClock">--:--</span>
+            </span>
+          </div>
+
+          <div id="homeScroll">
+            <div class="widgets">
+              <div class="widget">
+                <div class="wbig" id="widgetTime">--:--</div>
+                <div class="wsub" id="widgetDate">&nbsp;</div>
+              </div>
+              <div class="widget">
+                <h4>Now Playing</h4>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <button class="cbtn play" id="npWidgetPlay" title="Play / pause">▶</button>
+                  <div style="min-width:0">
+                    <div id="npWidgetTitle" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ghost Song — from M3U.LIB</div>
+                    <div class="small muted">Salvaged 192 kbps MP3 · open Music for the full player</div>
+                  </div>
+                </div>
+              </div>
+              <div class="widget" id="cordWidget" title="Open NexusCord">
+                <h4>NexusCord</h4>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span class="cover" style="width:44px;height:44px;font-size:20px;background:linear-gradient(140deg,#5865F2,#8b5cff)">💬</span>
+                  <div style="min-width:0">
+                    <div id="cordWidgetText" style="font-weight:800">Friends &amp; chat — live</div>
+                    <div class="small muted">Tap to open NexusCord</div>
+                  </div>
+                </div>
+              </div>
+              <div class="widget" id="storageWidget">
+                <h4>Storage · Libraries</h4>
+              </div>
+            </div>
+            <div id="iconGrid"></div>
+          </div>
+
+          <div id="windows"></div>
+
+          <div id="startMenu" class="hidden">
+            <h3>All apps</h3>
+            <div id="startGrid"></div>
+          </div>
+
+          <div id="taskbar">
+            <button id="nexusBtn">◆ Nexus</button>
+            <div id="taskButtons"></div>
+            <span id="taskClock">--:--</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-foot">
+    Serve this repo from its root (<b>python3 -m http.server 8000</b>) so the salvaged song loads from <b>salvage/</b>.
+    Drag any <b>.LIB</b> file into the <b>Files</b> app to parse it live · <b>NexusCord</b> app embeds the live Nexus chat (sign in inside the frame) · Format spec in <b>docs/FORMAT.md</b>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="js/libdata.js"></script>
+<script src="js/libparse.js"></script>
+<script src="js/nexus.js"></script>
+</body>
+</html>
