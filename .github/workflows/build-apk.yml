@@ -72,3 +72,32 @@ jobs:
           name: nexus-os-debug-apk
           path: port/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      # Manual runs (Actions tab -> Build Nexus OS APK -> Run workflow)
+      # also publish/update the downloadable pre-release with the APK.
+      - name: Publish APK pre-release (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > /tmp/release-notes.md <<'EOF'
+          Installable Android app for Conrain M301/M301pro: Nexus OS (boot, desktop, Music/Pictures/Videos/Ebooks/Audible/Playlists/Files/Terminal/Recorder/Radio/Settings) with 💬 NexusCord live inside (nexus-production-0f25f4ec.up.railway.app/friends — sign in inside the app).
+
+          ## Install on the Conrain
+          1. Download `app-debug.apk` from this release.
+          2. Copy it to the Conrain (USB/TF card) or install with `adb install app-debug.apk`.
+          3. If prompted, allow installs from Files/browser (Settings -> install unknown apps).
+          4. Open **Nexus OS** from the app drawer; grant mic/camera only if you want NexusCord voice/video. Needs internet for NexusCord.
+
+          Built by GitHub Actions from `port/android/` (debug-signed for personal sideloading). RTOS M4S-class players cannot run this APK — see docs/HARDWARE.md.
+          EOF
+          TAG=nexus-os-android-v1.0.0
+          APK=port/android/app/build/outputs/apk/debug/app-debug.apk
+          ls -l "$APK"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --prerelease --target "$GITHUB_SHA" \
+              --title "Nexus OS for Conrain MP3 — Android APK v1.0.0" \
+              --notes-file /tmp/release-notes.md
+          fi
