@@ -24,6 +24,8 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # lets manual runs publish the APK release
     steps:
       - name: Checkout
         uses: actions/checkout@v5
