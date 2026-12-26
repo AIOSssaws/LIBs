@@ -1,0 +1,22 @@
+/* NexusCord -- live app embedded in Nexus OS for Conrain MP3.
+   Live deployment: https://nexus-production-0f25f4ec.up.railway.app/friends */
+.ncf-wrap{
+  margin:-14px -16px;height:calc(100% + 28px);min-height:400px;
+  display:flex;flex-direction:column;background:#1e1f22;color:#dbdee1;
+}
+.ncf-bar{
+  flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:8px 12px;background:#232428;border-bottom:1px solid rgba(0,0,0,.4);
+}
+.ncf-title{font-weight:900;color:#fff;font-size:13.5px}
+.ncf-bar .btn{padding:6px 12px;font-size:12.5px}
+.ncf-open{text-decoration:none;display:inline-flex;align-items:center;background:#5865F2!important}
+.ncf-open:hover{background:#4752c4!important}
+.ncf-frame{flex:1;width:100%;min-height:320px;border:0;background:#111;display:block}
+.ncf-note{
+  flex:none;padding:8px 12px;font-size:12px;line-height:1.5;color:#949ba4;
+  background:#2b2d31;border-top:1px solid rgba(0,0,0,.35);
+}
+.ncf-note b{color:#dbdee1}
+#cordWidget{cursor:pointer}
+#cordWidget:hover{border-color:rgba(88,101,242,.6)}
