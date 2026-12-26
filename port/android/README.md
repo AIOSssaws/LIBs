@@ -7,10 +7,11 @@ the **💬 NexusCord app inside it loads the live Nexus deployment**
 sign-in, friends and voice work against the live server. No account
 or server code changes needed.
 
-> **Easiest: download the pre-built APK** from this repo's
-> [Releases](https://github.com/AIOSssaws/LIBs/releases) (built by
-> GitHub Actions — `.github/workflows/build-apk.yml` — no Android
-> Studio needed). Copy it to the Conrain and tap to install.
+> **Easiest: download the pre-built APK** —
+> [nexus-os-android-v1.0.0 release](https://github.com/AIOSssaws/LIBs/releases/tag/nexus-os-android-v1.0.0)
+> (direct: `…/releases/download/nexus-os-android-v1.0.0/app-debug.apk`;
+> built by GitHub Actions — `.github/workflows/build-apk.yml` — no
+> Android Studio needed). Copy it to the Conrain and tap to install.
 > Building it yourself in Android Studio still works (steps below).
 
 ## Build the APK (Android Studio)
