@@ -1,0 +1,7 @@
+# Generated / synced (see sync-assets.sh) -- do not commit
+app/src/main/assets/nexus-os/
+app/src/main/assets/salvage/
+build/
+app/build/
+.gradle/
+local.properties
