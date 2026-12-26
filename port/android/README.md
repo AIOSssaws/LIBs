@@ -7,10 +7,11 @@ the **💬 NexusCord app inside it loads the live Nexus deployment**
 sign-in, friends and voice work against the live server. No account
 or server code changes needed.
 
-> Honest scope: this sandbox has no Android SDK, so the APK is built
-> by you in Android Studio (5 minutes, steps below). The project was
-> XML/Kotlin-checked as far as possible offline; if Android Studio's
-> first sync suggests version bumps (AGP/Kotlin), accept them.
+> **Easiest: download the pre-built APK** from this repo's
+> [Releases](https://github.com/AIOSssaws/LIBs/releases) (built by
+> GitHub Actions — `.github/workflows/build-apk.yml` — no Android
+> Studio needed). Copy it to the Conrain and tap to install.
+> Building it yourself in Android Studio still works (steps below).
 
 ## Build the APK (Android Studio)
 
