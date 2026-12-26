@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Sync web OS into APK assets
         run: sh port/android/sync-assets.sh
@@ -56,14 +56,15 @@ jobs:
           sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
           sdkmanager --list_installed | grep -E "platforms;android-34|build-tools;34" || true
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Download Gradle 8.7 (pins AGP 8.5-compatible version)
+        run: |
+          curl -sSL "https://services.gradle.org/distributions/gradle-8.7-bin.zip" -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-8.7/bin" >> "$GITHUB_PATH"
 
       - name: Build debug APK
         working-directory: port/android
-        run: |
-          gradle wrapper --gradle-version 8.7 --distribution-type bin
-          ./gradlew :app:assembleDebug --stacktrace
+        run: gradle :app:assembleDebug --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
